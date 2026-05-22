@@ -9,11 +9,14 @@ afterEach(async () => {
   app = undefined;
 });
 
-describe("health route", () => {
-  it("returns an ok status payload", async () => {
+describe("health routes", () => {
+  it.each([
+    "/health",
+    "/api/health",
+  ])("returns an ok status payload from %s", async (url) => {
     app = buildApp();
 
-    const response = await app.inject({ method: "GET", url: "/health" });
+    const response = await app.inject({ method: "GET", url });
 
     expect(response.statusCode).toBe(200);
     expect(response.headers["content-type"]).toContain("application/json");
