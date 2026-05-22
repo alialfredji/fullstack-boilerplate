@@ -1,0 +1,27 @@
+{
+  "name": "fullstack-biolerplate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check": "biome check .",
+    "check:write": "biome check --write .",
+    "ci": "biome ci .",
+    "dev:frontend": "npm run dev -w frontend",
+    "build:frontend": "npm run build -w frontend",
+    "test:frontend": "npm run test:run -w frontend",
+    "backend:dev": "npm run dev -w backend",
+    "backend:typecheck": "npm run typecheck -w backend",
+    "backend:test": "npm run test -w backend",
+    "backend:build": "npm run build -w backend"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "2.4.15"
+  }
+}
