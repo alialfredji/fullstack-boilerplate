@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS deps
+FROM node:25-alpine AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -12,7 +12,7 @@ COPY backend/tsconfig.json backend/tsconfig.json
 COPY backend/src backend/src
 RUN npm run backend:build
 
-FROM node:24-alpine AS production
+FROM node:25-alpine AS production
 ENV NODE_ENV=production
 WORKDIR /app
 

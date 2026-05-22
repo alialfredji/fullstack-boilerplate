@@ -1,4 +1,8 @@
 
+# Ideas
+
+Setup serveral boilerplates
+
 # general
 
 - Git hooks (pre-commit)
@@ -7,8 +11,28 @@
 
 # AI related
 
-Hooks for linting after edit etc
+- Hooks for linting after edit etc
+- Rules for different styles and ways in the project. Like tanstack if we introduce it.
+- AI context setup
+- Pragmatic context setup so 
 
+- Need skills or agents that does below
+    - reviewer
+    - debugger
+    - planner
+    - researcher
+    - documenter
+    - auditer
+    - critic
+    - frontend expert
+    - backend expert
+    - sql and data expert
+    - visual presenter
+    - Update document regularly: memory, decisions, knowledge, glossary
+    - ai-context-setup
+    - pr-description
+    - git-commit
+    - ai-readiness
 
 # Frontend setup
 
@@ -36,3 +60,7 @@ Deferred backend decisions:
 - API schemas/validation until the first non-trivial API route
 - Deployment target/runtime configuration
 
+# no code backend
+
+- Vercel
+- Supabase

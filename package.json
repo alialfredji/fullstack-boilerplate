@@ -3,18 +3,31 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=25.0.0"
+  },
   "scripts": {
     "format": "biome format --write .",
     "lint": "biome lint .",
     "check": "biome check .",
     "check:write": "biome check --write .",
     "ci": "biome ci .",
+    "prepare": "husky",
+    "commitlint": "commitlint --edit",
+    "lint:staged": "lint-staged",
+    "secrets:staged": "node scripts/scan-secrets.mjs staged",
+    "secrets:scan": "node scripts/scan-secrets.mjs all",
+    "test": "npm run backend:test && npm run test:frontend",
+    "typecheck": "npm run backend:typecheck && npm run frontend:typecheck",
+    "build": "npm run backend:build && npm run build:frontend",
+    "verify": "npm run ci && npm run secrets:scan && npm run typecheck && npm run test && npm run build",
     "dev:frontend": "npm run dev -w frontend",
     "build:frontend": "npm run build -w frontend",
+    "frontend:typecheck": "npm run typecheck -w frontend",
     "test:frontend": "npm run test:run -w frontend",
     "backend:dev": "npm run dev -w backend",
     "backend:typecheck": "npm run typecheck -w backend",
-    "backend:test": "npm run test -w backend",
+    "backend:test": "npm run test:run -w backend",
     "backend:build": "npm run build -w backend"
   },
   "workspaces": [
@@ -22,6 +35,12 @@
     "backend"
   ],
   "devDependencies": {
-    "@biomejs/biome": "2.4.15"
+    "@biomejs/biome": "2.4.15",
+    "@commitlint/cli": "21.0.1",
+    "@commitlint/config-conventional": "21.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "13.0.2",
+    "husky": "9.1.7",
+    "lint-staged": "17.0.5",
+    "secretlint": "13.0.2"
   }
 }

@@ -1,11 +1,29 @@
 {
   "version": 1,
   "skills": {
+    "code-discipline": {
+      "source": "alialfredji/skills",
+      "sourceType": "github",
+      "skillPath": "code-discipline/SKILL.md",
+      "computedHash": "da7952063a37cf749aa6a8590bed7d6afd9fe9975ba9053c7fea939fe7d2455b"
+    },
     "git-commit": {
       "source": "github/awesome-copilot",
       "sourceType": "github",
       "skillPath": "skills/git-commit/SKILL.md",
       "computedHash": "2607fc60629b82b257136dd2a7a373f0a4466c0b49df7746d845d59313c99b21"
+    },
+    "research": {
+      "source": "alialfredji/skills",
+      "sourceType": "github",
+      "skillPath": "research/SKILL.md",
+      "computedHash": "750bfdc76573abc9b318fc36902f086d314ceb37a64cc34bdfbe8a99b162fa53"
+    },
+    "setup-ai-context": {
+      "source": "alialfredji/skills",
+      "sourceType": "github",
+      "skillPath": "setup-ai-context/SKILL.md",
+      "computedHash": "44b77bb242f7dcb67481a9dbac40298436e201aaf557660ee715e4000393711b"
     }
   }
 }
