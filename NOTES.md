@@ -2,6 +2,11 @@
 # Ideas
 
 Setup serveral boilerplates
+- One fullstack and everything local
+- One fullstack but with low-code backend like Vercel and Supabase
+- One small stack only html visualizer and everything in html
+- One for python setup. 
+- One fullstack only backend.
 
 # general
 
