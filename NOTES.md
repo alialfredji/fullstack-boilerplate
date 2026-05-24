@@ -38,6 +38,9 @@ Setup serveral boilerplates
     - pr-description
     - git-commit
     - ai-readiness
+    - self-improving-agent-skills
+    - doc-updater
+    - https://www.skills.sh/shubhamsaboo/awesome-llm-apps
 
 # Frontend setup
 
