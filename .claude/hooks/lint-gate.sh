@@ -1,30 +1,16 @@
 #!/usr/bin/env bash
-# Quality-gate hook — blocks completion until Biome lint passes.
-#
-# Used by multiple events; behavior differs by protocol:
-#
-#   Stop / SubagentStop     → JSON {decision: "block", reason: "..."}
-#                             Claude receives the reason as a new instruction
-#                             and must keep working. stop_hook_active guards
-#                             against infinite loops (second attempt uses a
-#                             shorter message but still blocks until clean).
-#
-#   TeammateIdle            → exit 2 + stderr fed back to the teammate.
-#   TaskCompleted           → exit 2 + stderr; task is not marked complete.
-#
-# Exit 0 always when lint is clean.
+# Claude Code Stop wrapper — delegates to shared lint-project core.
+# Exit 0 when lint is clean.
 
 set -euo pipefail
 
 INPUT=$(cat)
 EVENT=$(echo "$INPUT" | jq -r '.hook_event_name')
 
-cd "${CLAUDE_PROJECT_DIR:-.}"
+PROJECT_DIR="${CLAUDE_PROJECT_DIR:-.}"
+SCRIPT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 
-# Run the full project lint check (no auto-fix — PostToolUse already did that).
-if RESULT=$(npm run ci 2>&1); then
-  exit 0
-fi
+RESULT=$("$SCRIPT_DIR/.hooks/lint-project.sh" "$PROJECT_DIR" 2>&1) && exit 0
 
 case "$EVENT" in
   Stop | SubagentStop)
@@ -44,7 +30,6 @@ case "$EVENT" in
     ;;
 
   *)
-    # Fallback for any other event that might call this script.
     printf 'Lint failing:\n%s\n' "$RESULT" >&2
     exit 2
     ;;
