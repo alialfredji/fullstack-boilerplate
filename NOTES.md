@@ -1,4 +1,12 @@
 
+# Tasks
+
+- [ ] Add and update AI context files like CLAUDE.md, AGENTS.md, copilot-instructions.md
+- [ ] 
+
+
+# NOTES
+
 # Ideas
 
 Setup serveral boilerplates
@@ -8,11 +16,16 @@ Setup serveral boilerplates
 - One for python setup. 
 - One fullstack only backend.
 
+- Github hooks
+
 # general
 
 - Git hooks (pre-commit)
 - secretlint
 - commit conventional
+- CI/CD for different purposes
+- Feature test frontend with cloudflare pages, integrate it with github actions
+- settings.json for vscode for extension to install for seamless experience?
 
 # AI related
 
@@ -61,6 +74,7 @@ Setup serveral boilerplates
 - fastify
 - Testing: Vitest in Node environment with Fastify inject route tests
 - Dockerfile: backend production image builds plain Node output from npm workspace
+- Zod typing for apis.
 
 Deferred backend decisions:
 - Database/ORM/migrations until the first real data model exists
